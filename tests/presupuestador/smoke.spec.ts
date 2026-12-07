@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures';
 
-test.describe('Presupuestador: humo @smoke', () => {
+test.describe('Presupuestador: humo', { tag: '@smoke' }, () => {
   test('la pantalla de entrada carga con sus campos', async ({ login }) => {
     await login.abrir();
     await expect(login.mail).toBeVisible();

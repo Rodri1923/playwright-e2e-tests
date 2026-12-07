@@ -9,11 +9,21 @@
     "test:galeria": "playwright test --project=galeria --project=galeria-mobile",
     "test:headed": "playwright test --headed",
     "report": "playwright show-report",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression"
   },
   "devDependencies": {
     "@playwright/test": "^1.60.0",
     "@types/node": "^24.0.0",
     "typescript": "^5.9.0"
-  }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rodri1923/playwright-e2e-tests.git"
+  },
+  "license": "MIT"
 }

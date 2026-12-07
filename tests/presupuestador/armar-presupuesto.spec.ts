@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures';
 
-test.describe('Presupuestador: armar un presupuesto @regression', () => {
+test.describe('Presupuestador: armar un presupuesto', { tag: '@regression' }, () => {
   test.beforeEach(async ({ inicio }) => {
     await inicio.abrirDemo();
     await inicio.nuevoPresupuesto.click();

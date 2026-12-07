@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { GaleriaPage } from '../../pages/galeria/GaleriaPage';
 
-test.describe('Galería de arte: humo @smoke', () => {
+test.describe('Galería de arte: humo', { tag: '@smoke' }, () => {
   test('la portada carga con el nombre de la artista', async ({ page }) => {
     const galeria = new GaleriaPage(page);
     await galeria.abrir();
@@ -28,7 +28,7 @@ test.describe('Galería de arte: humo @smoke', () => {
   });
 });
 
-test.describe('Galería de arte: navegación @regression', () => {
+test.describe('Galería de arte: navegación', { tag: '@regression' }, () => {
   test('el menú abre y cierra', async ({ page }) => {
     const galeria = new GaleriaPage(page);
     await galeria.abrir();
@@ -57,7 +57,7 @@ test.describe('Galería de arte: navegación @regression', () => {
   }
 });
 
-test.describe('Galería de arte: obras y visor @regression', () => {
+test.describe('Galería de arte: obras y visor', { tag: '@regression' }, () => {
   test('click en una obra abre el visor con esa imagen', async ({ page }) => {
     const galeria = new GaleriaPage(page);
     await galeria.abrir();
@@ -73,19 +73,25 @@ test.describe('Galería de arte: obras y visor @regression', () => {
     const galeria = new GaleriaPage(page);
     await galeria.abrir();
     await galeria.abrirObra('Todas las Obras');
-    await galeria.lightbox.dispatchEvent('click'); // ver el bug de abajo: a veces la X queda fuera de pantalla
+    await galeria.lightbox.click();
     await expect(galeria.lightbox).toBeHidden();
   });
 
-  // BUG ENCONTRADO: el botón X se posiciona a -40px del borde de la imagen. Con una imagen alta
-  // (90vh) queda fuera de la ventana y no se puede tocar. test.fail() documenta el bug: el test
-  // "pasa" mientras el bug exista, y avisa cuando se arregle para sacar la anotación.
-  test('la X del visor queda dentro de la pantalla', async ({ page, isMobile }) => {
-    test.fail(!isMobile, 'Bug conocido en escritorio: la X queda a -40px, fuera de la ventana con imágenes altas');
+  // Regresión de un bug que encontré con estos tests: la X estaba a -40px de la imagen y,
+  // con imágenes altas en escritorio, quedaba fuera de la ventana y no se podía tocar.
+  test('la X del visor queda siempre dentro de la pantalla', async ({ page }) => {
     const galeria = new GaleriaPage(page);
     await galeria.abrir();
     await galeria.abrirObra('Todas las Obras');
     await expect(galeria.lightbox).toBeInViewport({ ratio: 1 });
+  });
+
+  test('el visor se cierra al hacer click fuera de la imagen', async ({ page }) => {
+    const galeria = new GaleriaPage(page);
+    await galeria.abrir();
+    await galeria.abrirObra('Todas las Obras');
+    await page.mouse.click(3, 400);
+    await expect(galeria.lightbox).toBeHidden();
   });
 
   test('el visor se cierra con la tecla Escape', async ({ page }) => {

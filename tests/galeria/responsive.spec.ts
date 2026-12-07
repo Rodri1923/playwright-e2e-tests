@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { GaleriaPage } from '../../pages/galeria/GaleriaPage';
 
 // Corre en los dos proyectos (escritorio y Pixel 7): el mismo test valida ambos tamaños.
-test.describe('Galería de arte: responsive @regression', () => {
+test.describe('Galería de arte: responsive', { tag: '@regression' }, () => {
   test('no hay scroll horizontal', async ({ page }) => {
     const galeria = new GaleriaPage(page);
     await galeria.abrir();
